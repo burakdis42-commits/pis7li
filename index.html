@@ -1,0 +1,150 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071c19"><link rel="manifest" href="manifest.webmanifest"><title>Pis Yedili</title><style>
+:root{--gold:#e8c66f;--felt:#0b4034;--bg:#061a17}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse,#145441,#061a17 80%);color:#f7f0dc;font:15px system-ui;min-height:100vh}header{text-align:center;padding:18px 10px 8px}.eyebrow{letter-spacing:4px;color:var(--gold);font-size:10px}h1{font: bold 42px Georgia;margin:4px;color:var(--gold);letter-spacing:2px}main{max-width:850px;margin:auto;padding:12px}.panel{background:#071f1bdc;border:1px solid #d7b45b66;border-radius:22px;padding:18px;box-shadow:0 15px 45px #0006}.setup{max-width:440px;margin:18px auto}.setup h2{color:var(--gold);font-family:Georgia}.field{display:flex;justify-content:space-between;align-items:center;margin:15px 0}.field select{background:#163c32;color:white;padding:10px;border:1px solid #b99a53;border-radius:10px}button{border:0;border-radius:13px;padding:12px 16px;font-weight:750;background:linear-gradient(135deg,#f4dc98,#c59d49);color:#17241d;cursor:pointer}.secondary{background:#173b32;color:#f4e7c4;border:1px solid #c6a85d88}.primary{width:100%;margin-top:14px;font-size:17px}.hidden{display:none!important}.note,.small{font-size:12px;color:#a9bdb0;line-height:1.5}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px}.pill{border:1px solid #d7b45d66;border-radius:99px;padding:7px 10px}.table{border:1px solid #d9b65b77;border-radius:26px;background:radial-gradient(ellipse,#17604d,#0b382e 70%);padding:14px 10px;min-height:315px;box-shadow:inset 0 0 40px #001b15}.seats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:7px;min-height:48px}.seat{background:#08251f;border:1px solid #b99a5366;border-radius:12px;padding:7px 10px;text-align:center;min-width:75px;font-size:11px}.seat strong{display:block;font-size:13px}.seat.active{border:2px solid var(--gold);box-shadow:0 0 14px #e7c46a66}.center{display:flex;justify-content:center;align-items:center;gap:22px;min-height:180px}.pile{text-align:center;font-size:11px;color:#c1d0c4}.card{width:72px;height:104px;border-radius:10px;background:linear-gradient(145deg,#fffdf5,#e9e0ca);color:#1d2924;border:2px solid #d8cba9;box-shadow:0 8px 18px #0007;display:flex;flex-direction:column;justify-content:space-between;padding:6px;font-weight:850}.card.red{color:#c33232}.card .rank{font-size:22px}.card .suit{font-size:24px;text-align:right}.back{background:repeating-linear-gradient(45deg,#173c36,#173c36 5px,#e3c36c 6px,#173c36 8px);border:3px solid #f4e6c5;color:#f4df9d;justify-content:center;align-items:center}.joker{background:linear-gradient(145deg,#f8e9b1,#cbb1e8);color:#38294d}.status{text-align:center;min-height:38px;padding:10px 4px;color:#f2d98f;font-size:13px;font-weight:650}.hand-title{display:flex;justify-content:space-between;color:#f0d68b;margin:14px 0 4px;font-size:13px}.hand{display:flex;gap:7px;overflow-x:auto;padding:10px 3px 16px}.hand .card{flex:0 0 64px;width:64px;height:94px;cursor:pointer}.hand .card .rank{font-size:19px}.hand .card .suit{font-size:21px}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.controls button{font-size:12px;padding:10px 13px}.small{text-align:center;margin:12px}.rules{font-size:12px;line-height:1.6;color:#b9c8ba;margin-top:15px}.rules b{color:var(--gold)}.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px}.modal .panel{text-align:center;width:min(390px,100%)}.colors{display:flex;justify-content:center;gap:9px;margin:16px}.colors button{width:52px;height:52px;border-radius:50%;padding:0;font-size:23px}.clubs,.spades{background:#26332e;color:white}.diamonds,.hearts{background:#c83f43;color:white}@media(min-width:650px){.card{width:88px;height:124px}.hand .card{flex-basis:76px;width:76px;height:110px}.center{min-height:210px}}
+
+/* VISUAL YENILEME: gercek masa, oturan oyuncular ve kagit dokusu */
+:root{--gold:#e9cb83;--felt:#14533f;--bg:#100d0a}
+body{background:radial-gradient(ellipse at 50% 42%,#3a2920 0%,#17110d 58%,#080706 100%);background-attachment:fixed}
+header{padding-top:15px;text-shadow:0 3px 10px #000b}
+h1{font-size:clamp(34px,9vw,46px);text-shadow:0 2px 0 #6f5120,0 5px 16px #000b}
+main{max-width:900px}
+.panel{background:linear-gradient(145deg,#17251fef,#091713f5);border:1px solid #d7b76c88;box-shadow:0 20px 50px #0009,inset 0 1px #fff1}
+.table{position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:16px 12px 18px;border:9px solid #56351f;border-radius:46% / 17%;background:radial-gradient(ellipse at 50% 43%,#267657 0%,#15533e 48%,#0b382c 78%,#08281f 100%);box-shadow:0 18px 30px #000a,inset 0 0 0 3px #b88645,inset 0 0 0 6px #352015,inset 0 0 55px #001b12}
+.table:before{content:"";position:absolute;inset:9px;border-radius:46% / 17%;z-index:-1;opacity:.2;background:repeating-linear-gradient(118deg,transparent 0 3px,#b6d5ad 4px,transparent 5px 9px),repeating-linear-gradient(25deg,transparent 0 6px,#001d13 7px,transparent 8px 13px);pointer-events:none}
+.table:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 30px #0008;pointer-events:none;z-index:3}
+.seats{position:relative;z-index:4;gap:7px}
+#opponents{min-height:58px;display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:0 5px}
+.seat{background:linear-gradient(145deg,#263c31ed,#101e18f5);border:1px solid #d9bd7a99;border-radius:15px;padding:7px 11px;min-width:76px;color:#f4e9ce;box-shadow:0 5px 12px #0008,inset 0 1px #fff2;backdrop-filter:blur(3px)}
+.seat strong{color:#f3d68f;text-shadow:0 1px 3px #000}
+.seat.active{border:2px solid #f6d77e;box-shadow:0 0 0 2px #5e4825,0 0 18px #f1d17c99,0 5px 12px #0009}
+.center{position:relative;z-index:2;min-height:205px;gap:clamp(20px,9vw,56px);padding-top:8px}
+.pile{color:#e9d8ae;text-shadow:0 2px 4px #0009}
+.card{position:relative;overflow:hidden;width:78px;height:112px;border-radius:9px;background:linear-gradient(115deg,#fffef8 0%,#f5f0df 42%,#e7dfc9 100%);border:1px solid #d6c9a8;box-shadow:2px 3px 0 #b8aa8d,4px 7px 13px #0009,inset 0 0 0 2px #fff9,inset 0 0 0 4px #e4dcc8;color:#202720;padding:7px;font-family:Georgia,serif}
+.card:after{content:"";position:absolute;inset:6px;border:1px solid #cfc3a5;border-radius:5px;pointer-events:none;opacity:.7}
+.card .rank{font-size:24px;line-height:1;text-shadow:0 1px #fff}
+.card .suit{font-size:28px;text-align:right;line-height:1}
+.card.red{color:#b52631}
+.card.joker{background:linear-gradient(135deg,#fff4cb,#d9c3ee 55%,#f5e6b6);color:#46305b}
+.back{background:repeating-linear-gradient(45deg,#173c36 0 5px,#d9bb68 6px,#173c36 8px),linear-gradient(135deg,#174b3b,#08251d);border:4px solid #eadbb7;box-shadow:2px 3px 0 #8b7957,5px 9px 15px #000a,inset 0 0 0 2px #f7e8c5;color:#f4df9d}
+.back:after{inset:5px;border:1px solid #f3d98e;opacity:.9}
+.hand-title{font-weight:800;letter-spacing:1px;text-shadow:0 2px 5px #000}
+.hand{gap:0;overflow-x:auto;overflow-y:visible;padding:16px 8px 22px;scrollbar-width:thin;scrollbar-color:#b69a5a #17251e}
+.hand .card{flex:0 0 70px;width:70px;height:105px;margin-left:-13px;cursor:pointer;transform:translateY(var(--lift,0)) rotate(var(--tilt,0deg));transform-origin:50% 100%;transition:transform .18s ease,filter .18s ease;box-shadow:2px 3px 0 #b8aa8d,3px 7px 12px #0009,inset 0 0 0 2px #fff9,inset 0 0 0 4px #e4dcc8}
+.hand .card:first-child{margin-left:0}
+.hand .card:nth-child(4n+1){--tilt:-3deg;--lift:3px}.hand .card:nth-child(4n+2){--tilt:-1.5deg;--lift:0px}.hand .card:nth-child(4n+3){--tilt:1.5deg;--lift:0px}.hand .card:nth-child(4n){--tilt:3deg;--lift:3px}
+.hand .card:active{transform:translateY(-16px) scale(1.04) rotate(0);z-index:10;filter:brightness(1.04)}
+.hand .card .rank{font-size:20px}.hand .card .suit{font-size:23px}
+.status{position:relative;z-index:4;text-shadow:0 2px 4px #000b;color:#ffe5a2;font-size:14px}
+.controls button{box-shadow:0 4px 9px #0006}
+button:disabled{opacity:.45;filter:grayscale(.5)}
+@media(max-width:430px){.table{min-height:370px;border-width:7px;border-radius:43% / 14%;padding-left:6px;padding-right:6px}.center{min-height:180px}.card{width:70px;height:102px}.hand .card{flex-basis:66px;width:66px;height:98px;margin-left:-17px}.seat{min-width:68px;padding:6px 8px;font-size:10px}.seat strong{font-size:12px}}
+@media(min-width:650px){.table{min-height:430px}.center{min-height:230px}.hand .card{flex-basis:82px;width:82px;height:118px;margin-left:-8px}}
+
+</style></head><body><header><div class="eyebrow">KLASİK KART OYUNU</div><h1>PİS YEDİLİ</h1><div class="note">Rengini değiştir. Cezayı katla. Elini bitir.</div></header><main>
+<section id="setup" class="panel setup"><h2>Yeni oyun</h2><div class="field"><label>Oyuncu sayısı</label><select id="players"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></div><div class="field"><label>Oyun modu</label><select><option>Bilgisayara karşı</option><option disabled>Online (sonraki aşama)</option></select></div><p class="note">3–4 oyuncuda 1 deste, 5–7 oyuncuda 2 deste. Her oyuncuya 7 kart dağıtılır. İlk kart sinek (♣).</p><button class="primary" id="start">OYUNA BAŞLA</button><div class="rules"><b>7:</b> +3 kart ve katlanır. <b>Joker:</b> +5 ve renk seçimi. <b>Vale:</b> renk değiştirir. <b>10:</b> yön değiştirir. <b>8:</b> sıradaki oyuncuyu atlar. <b>As:</b> diğer oyunculara 1 kart çektirir. Son kartta TEK de.</div></section>
+<section id="game" class="hidden"><div class="topline"><span class="pill" id="round">4 oyuncu</span><span class="pill" id="turnInfo">Sıra: Sen</span><button class="secondary" id="exit">Menü</button></div><div class="table"><div class="seats" id="opponents"></div><div class="center"><div class="pile"><div class="card back">♠ ♥</div><div id="deckCount">Çekme destesi</div></div><div class="pile"><div id="topCard" class="card"><span class="rank">A</span><span class="suit">♣</span></div><div>Yerdeki kart</div></div></div><div class="status" id="status">Sıra sende</div><div class="seats" id="bottomSeats"></div></div><div class="hand-title"><span>ELİNDEKİ KARTLAR</span><span id="handCount">7 kart</span></div><div class="hand" id="hand"></div><div class="controls"><button class="secondary" id="drawBtn">1 KART ÇEK</button><button class="secondary" id="sayBtn">TEK!</button><button class="secondary" id="rulesBtn">KURALLAR</button></div><div class="small">Kart seçerek oyna. Uygun kart yoksa 1 kart çekip sıranı geçirirsin.</div></section></main>
+<div id="modal" class="modal hidden"><div class="panel"><h2>Renk seç</h2><p>Oyunun devam edeceği rengi belirle.</p><div class="colors"><button class="clubs" data-suit="♣">♣</button><button class="diamonds" data-suit="♦">♦</button><button class="hearts" data-suit="♥">♥</button><button class="spades" data-suit="♠">♠</button></div></div></div>
+<script>
+const suits=['♣','♦','♥','♠'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let ps=[],deck=[],pile=[],turn=0,dir=1,activeSuit=null,penalty=0,first=true,said=false,over=false,busy=false,botRunning=false;
+const $=x=>document.getElementById(x),red=s=>s==='♦'||s==='♥',next=i=>(i+dir+ps.length)%ps.length;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeDeck(n){let d=[];for(let k=0;k<n;k++){for(let s of suits)for(let r of ranks)d.push({s,r});d.push({s:'★',r:'JOKER'},{s:'★',r:'JOKER'})}return shuffle(d)}
+function draw(p,n=1){for(let x=0;x<n;x++){if(!deck.length&&pile.length>1){let top=pile.pop();deck=shuffle(pile);pile=[top]}if(deck.length)p.hand.push(deck.pop())}}
+function valid(c){if(first)return c.s==='♣';if(penalty)return c.r==='7'||c.r==='JOKER';if(c.r==='JOKER')return true;let t=pile[pile.length-1];return c.s===(activeSuit||t.s)||c.r===t.r}
+function render(){
+ $('opponents').innerHTML='';ps.slice(1).forEach((p,j)=>{let e=document.createElement('div');e.className='seat'+(turn===j+1?' active':'');e.innerHTML='<strong>'+p.name+'</strong>'+p.hand.length+' kart';$('opponents').append(e)});
+ $('bottomSeats').innerHTML='<div class="seat '+(turn===0?'active':'')+'"><strong>Sen</strong>'+ps[0].hand.length+' kart</div>';
+ $('hand').innerHTML='';ps[0].hand.forEach((c,i)=>{let e=card(c);e.onclick=()=>humanPlay(i);$('hand').append(e)});
+ $('handCount').textContent=ps[0].hand.length+' kart';$('deckCount').textContent=deck.length+' kart';
+ let old=$('topCard');if(pile.length){let fresh=card(pile[pile.length-1]);fresh.id='topCard';if(old)old.replaceWith(fresh);}
+ $('turnInfo').textContent='Sıra: '+ps[turn].name;$('round').textContent=ps.length+' oyuncu • '+(ps.length>4?'2 deste':'1 deste');
+ $('drawBtn').disabled=turn!==0||first||over||busy;$('sayBtn').disabled=turn!==0||ps[0].hand.length!==1||said||over||busy;
+ $('status').textContent=(turn===0?'SIRA SENDE':'Sıra '+ps[turn].name)+' • '+(penalty?'Ceza: '+penalty:'')+(activeSuit?' • Renk: '+activeSuit:'');
+}
+function card(c){let e=document.createElement('div');e.className='card'+(red(c.s)?' red':'')+(c.r==='JOKER'?' joker':'');e.innerHTML=c.r==='JOKER'?'<span class="rank">★</span><span class="suit">JOKER</span>':'<span class="rank">'+c.r+'</span><span class="suit">'+c.s+'</span>';return e}
+function chooseSuit(){return new Promise(resolve=>{$('modal').classList.remove('hidden');document.querySelectorAll('[data-suit]').forEach(b=>b.onclick=()=>{$('modal').classList.add('hidden');resolve(b.dataset.suit)})})}
+async function start(){
+ let n=+$('players').value;ps=Array.from({length:n},(_,i)=>({name:i?'Oyuncu '+(i+1):'Sen',hand:[]}));
+ deck=makeDeck(n>4?2:1);pile=[];ps.forEach(p=>draw(p,7));let ix=deck.findIndex(c=>c.s==='♣');pile.push(deck.splice(ix,1)[0]);
+ turn=0;dir=1;activeSuit=null;penalty=0;first=true;said=false;over=false;busy=false;botRunning=false;ps.forEach(p=>p.said=false);
+ while(!ps[0].hand.some(c=>c.s==='♣')&&deck.length)draw(ps[0]);
+ $('setup').classList.add('hidden');$('game').classList.remove('hidden');render();
+}
+async function play(pi,i){
+ let p=ps[pi],c=p.hand.splice(i,1)[0];pile.push(c);
+ if(p.hand.length===1&&!p.said){draw(p,2);if(pi===0)$('status').textContent='TEK demediğin için 2 kart ceza!';} if(pi===0){said=false;p.said=false;}
+ if(!p.hand.length){over=true;render();$('status').textContent=p.name+' kazandı!';alert(p.name+' kazandı!');return}
+ if(!first){
+  if(c.r==='7')penalty+=3;
+  else if(c.r==='JOKER'){penalty+=5;activeSuit=pi===0?await chooseSuit():suits[Math.floor(Math.random()*4)]}
+  else if(c.r==='J')activeSuit=pi===0?await chooseSuit():suits[Math.floor(Math.random()*4)];
+  else if(c.r==='10')dir*=-1;
+  else if(c.r==='8'){turn=(pi+dir*2+ps.length*10)%ps.length;render();return}
+  else if(c.r==='A')ps.forEach((op,j)=>{if(j!==pi)draw(op)});
+ } else first=false;
+ if(!['J','JOKER'].includes(c.r))activeSuit=null;
+ turn=next(pi);render();
+}
+async function runBots(){
+ if(botRunning||over)return;
+ botRunning=true;busy=true;render();
+ let safety=0;
+ try{
+  while(turn!==0&&!over&&safety<200){
+   safety++;
+   await new Promise(resolve=>setTimeout(resolve,500));
+   const pi=turn, p=ps[pi];
+   if(!p){throw new Error('Sırası gelen oyuncu bulunamadı.');}
+   if(penalty>0){
+    const stackCard=p.hand.findIndex(c=>c.r==='7'||c.r==='JOKER');
+    if(stackCard>=0){await play(pi,stackCard);continue;}
+    const amount=penalty;draw(p,amount);penalty=0;turn=next(pi);render();continue;
+   }
+   const options=p.hand.map((c,i)=>({c,i})).filter(x=>valid(x.c));
+   if(!options.length){draw(p,1);turn=next(pi);render();continue;}
+   const weight={'7':9,'JOKER':8,'J':7,'10':6,'8':5,'A':4};
+   options.sort((a,b)=>(weight[b.c.r]||0)-(weight[a.c.r]||0));
+   await play(pi,options[0].i);
+  }
+  if(safety>=200&&turn!==0&&!over){throw new Error('Bilgisayar hamle sınırına ulaştı.');}
+ }catch(err){
+  console.error('Bot tur hatası:',err);
+  $('status').textContent='Oyun akışında hata oluştu. Sıra sana geçirildi.';
+  turn=0;
+ }finally{
+  botRunning=false;busy=false;render();
+ }
+}
+async function humanPlay(i){
+ if(turn!==0||over||busy||botRunning)return;
+ const c=ps[0].hand[i];
+ if(!c)return;
+ if(!valid(c)){$('status').textContent='Bu kartı oynayamazsın.';return;}
+ busy=true;render();
+ try{
+  await play(0,i);
+ }catch(err){
+  console.error('Oyuncu hamle hatası:',err);
+  $('status').textContent='Hamle tamamlanamadı. Tekrar deneyebilirsin.';
+ }finally{
+  busy=false;render();
+ }
+ if(turn!==0&&!over)runBots();
+}
+function drawTurn(){
+ if(turn!==0||over||busy||botRunning||first)return;
+ busy=true;render();
+ try{
+  if(penalty>0){const amount=penalty;draw(ps[0],amount);penalty=0;}
+  else draw(ps[0],1);
+  turn=next(0);
+ }catch(err){console.error('Kart çekme hatası:',err);$('status').textContent='Kart çekilemedi.';}
+ finally{busy=false;render();}
+ if(turn!==0&&!over)runBots();
+}
+$('start').onclick=start;$('drawBtn').onclick=drawTurn;
+$('sayBtn').onclick=()=>{if(turn===0&&ps[0].hand.length===1){said=true;ps[0].said=true;$('status').textContent='TEK dedin!';render()}};
+$('exit').onclick=()=>{$('game').classList.add('hidden');$('setup').classList.remove('hidden')};
+$('rulesBtn').onclick=()=>alert('7: +3 kart, üst üste katlanır. Joker: +5 kart ve renk seçimi. Vale: renk değiştirir. 10: yön değiştirir. 8: sıradaki oyuncuyu atlar. As: diğer oyunculara 1 kart çektirir. Uygun kart yoksa 1 kart çekip sıra geçer. Son kartta TEK de; unutursan 2 kart ceza.');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+</script></body></html>
